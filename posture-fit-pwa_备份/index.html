@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#38B04A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="体态跟练" />
+  <title>30天体态矫正与高燃脂跟练</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./public/assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="./public/assets/icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="viewHome" class="view active" aria-label="首页">
+      <div class="home-scroll">
+        <header class="home-header">
+          <div>
+            <h1 class="brand-title">30天体态与高燃脂</h1>
+            <p class="brand-sub">手机端全勤跟练 · 离线可用</p>
+          </div>
+          <div class="header-actions">
+            <button id="homeBreathBtn" class="icon-btn" title="呼吸引导" aria-label="打开呼吸引导">🫧</button>
+            <button id="themeToggleBtn" class="icon-btn" title="切换深浅模式" aria-label="切换深浅模式">🌙</button>
+          </div>
+        </header>
+
+        <div class="progress-card">
+          <div class="progress-top">
+            <div class="progress-day">第 <span id="homeDayNum">1</span> / 30 天</div>
+            <div id="homeDurationBadge" class="progress-duration">3小时 / 180分钟</div>
+          </div>
+          <div class="progress-track">
+            <div id="homeDayProgress" class="progress-fill" style="width: 3.3%;"></div>
+          </div>
+          <div class="progress-meta">
+            <span id="homeStreakText">已全勤打卡 0 天</span>
+            <span id="homeExerciseCount">共 35 个动作</span>
+          </div>
+        </div>
+
+        <div class="switches-card">
+          <div class="seg-control" role="tablist" aria-label="选择训练日类型">
+            <button id="btnDayA" class="seg-btn active" role="tab" aria-selected="true">
+              单数日 · A日
+              <small>上背 + 臀后链</small>
+            </button>
+            <button id="btnDayB" class="seg-btn" role="tab" aria-selected="false">
+              双数日 · B日
+              <small>下肢对线 + 代谢</small>
+            </button>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-label">
+              <strong>每周第7天轻恢复模式</strong>
+              <span>自动跳过固定器械与爬坡/椭圆机，靠背单车改为45分钟</span>
+            </div>
+            <button id="recoveryToggle" class="switch" role="switch" aria-checked="false" aria-label="轻恢复模式"></button>
+          </div>
+        </div>
+
+        <div id="redlineCard" class="redline-card">
+          <button id="redlineToggleBtn" class="redline-header" aria-expanded="false">
+            <span>⚠️ 体态红线提示卡（点击展开）</span>
+            <span class="redline-chevron">▼</span>
+          </button>
+          <div class="redline-body">
+            <div class="chip-group-label">当前体态问题</div>
+            <div id="redlineConditions" class="chip-wrap"></div>
+            <div class="chip-group-label" style="margin-top: 10px;">绝对禁止红线</div>
+            <div id="redlineProhibited" class="chip-wrap"></div>
+          </div>
+        </div>
+
+        <div class="section-label">
+          <span>🏠 居家训练板块（呼吸 / 足部 / 助眠）</span>
+          <span class="home-section-badge">私密居家</span>
+        </div>
+
+        <div id="homePhaseCards" class="phase-grid"></div>
+
+        <div class="section-label" style="margin-top: 6px;">
+          <span>🏋️ 健身房训练（4 段）</span>
+          <span id="homePlanTag" style="color: var(--green);">A日标准版</span>
+        </div>
+
+        <div id="phaseCards" class="phase-grid"></div>
+      </div>
+
+      <div class="home-cta-bar">
+        <button id="startWorkoutBtn" class="primary-cta">▶ 开始今日跟练</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: WORKOUT ==================== -->
+    <section id="viewWorkout" class="view workout-view" aria-label="动作跟练">
+      <!-- 1. Top Status Bar -->
+      <div class="w-topbar">
+        <button id="wBackHomeBtn" class="icon-btn" title="返回首页" aria-label="返回首页">‹</button>
+        <div class="w-zone-badge">
+          <span class="w-zone-dot"></span>
+          <span id="wZoneText">第1段 · 瑜伽拉伸区</span>
+        </div>
+        <div class="w-topbar-right">
+          <span id="wOrderText" class="w-order-pill">动作 1 / 35</span>
+          <button id="wDrawerBtn" class="icon-btn" title="动作清单" aria-label="打开动作清单">☰</button>
+        </div>
+      </div>
+
+      <!-- 2. Demo Animation Card (2-Slide Swipeable Carousel) -->
+      <div id="wDemoCard" class="demo-card">
+        <div id="wSideBadge" class="side-indicator" style="display: none;">左侧</div>
+        <button id="wBreathQuickBtn" class="breathing-launch-pill" style="display: none;">🫧 呼吸引导</button>
+        <div id="demoTrack" class="demo-carousel-track">
+          <div class="demo-slide">
+            <div id="wDemoMedia" class="demo-media-layer"></div>
+          </div>
+          <div class="demo-slide">
+            <div id="wDemoMuscle" class="demo-media-layer"></div>
+          </div>
+        </div>
+        <div class="slide-switcher" role="tablist" aria-label="切换动画视图">
+          <button id="slideTab0" class="slide-tab active" role="tab" aria-selected="true">动作</button>
+          <button id="slideTab1" class="slide-tab" role="tab" aria-selected="false">肌肉解剖</button>
+        </div>
+        <button id="wCueFab" class="cue-fab">💡 发力点 / 小红书</button>
+      </div>
+
+      <!-- 3. Name & Params -->
+      <div class="w-info">
+        <h2 id="wName" class="w-name">动作名称</h2>
+        <div id="wMeta" class="w-meta">第 1 / 3 组 · 15次 · 自重</div>
+        <button id="wCompleteSetBtn" class="check-pill">✓ 直接打勾完成本组</button>
+      </div>
+
+      <!-- 4. Center Giant Counter / Rest Card -->
+      <div class="w-counter-zone">
+        <div id="wActiveCounterBox" style="text-align: center;">
+          <div id="wBigCounter" class="big-counter">0 <span class="denom">/ 15</span></div>
+          <div id="wCounterSub" class="counter-sub">自动报数中 · 轻柔呼吸</div>
+        </div>
+
+        <div id="wRestCard" class="rest-card" style="display: none;">
+          <div id="wRestLabel" class="rest-label">组间休息</div>
+          <div id="wRestCountdown" class="rest-countdown">30s</div>
+          <div id="wRestNext" class="rest-next">下一组：动作名称</div>
+          <div id="wRestTip" class="rest-tip">区域与器材准备提示</div>
+          <div class="rest-actions">
+            <button id="wRestAdd15" class="rest-btn">+15秒</button>
+            <button id="wRestSkip" class="rest-btn skip">跳过休息 ›</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Progress Bar -->
+      <div class="w-progress-wrap">
+        <div class="progress-track">
+          <div id="wProgressFill" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- 6. Mini Toolbar (Wake Lock skipped per request) -->
+      <div class="w-toolbar">
+        <button id="wIntervalBtn" class="tool-chip">⏱ 报数间隔 1.5s</button>
+        <div class="tool-right">
+          <button id="wVoiceBtn" class="tool-chip active">🔊 语音开</button>
+        </div>
+      </div>
+
+      <!-- 7. Bottom Fixed Bar -->
+      <div class="w-bottom-bar">
+        <button id="wPrevBtn" class="nav-btn">‹ 上一动作</button>
+        <button id="wPauseBtn" class="pause-btn">⏸ 暂停</button>
+        <button id="wNextBtn" class="nav-btn">下一动作 ›</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: SUMMARY ==================== -->
+    <section id="viewSummary" class="view" aria-label="训练记录总结">
+      <div class="summary-scroll">
+        <div class="summary-hero">
+          <div id="sumDayBadge" class="summary-badge">第 1 / 30 天</div>
+          <h2 id="sumTitle">训练完成！太棒了</h2>
+          <p id="sumDateTime">2026-12-19 23:00</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <strong id="sumDuration">00:00</strong>
+            <span>总时长</span>
+          </div>
+          <div class="stat-card">
+            <strong id="sumSets">0</strong>
+            <span>已完成组数</span>
+          </div>
+          <div class="stat-card">
+            <strong id="sumKcal">0</strong>
+            <span>估算千卡 kcal</span>
+          </div>
+        </div>
+
+        <div class="section-label"><span>已完成动作明细</span></div>
+        <div id="sumList" class="summary-list"></div>
+
+        <div class="summary-actions">
+          <button id="sumCalendarBtn" class="secondary-cta">📅 保存记录到本地日历 (.ics)</button>
+          <button id="sumImageBtn" class="secondary-cta">🖼️ 生成长图分享</button>
+          <button id="sumHomeBtn" class="primary-cta">返回首页</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== OVERLAYS ==================== -->
+    <!-- Exercise Drawer -->
+    <div id="drawerBackdrop" class="overlay-backdrop" role="dialog" aria-modal="true" aria-label="动作清单">
+      <div class="drawer-sheet">
+        <div class="sheet-header">
+          <h3>动作清单（点击跳转）</h3>
+          <button id="drawerCloseBtn" class="icon-btn" aria-label="关闭">✕</button>
+        </div>
+        <div id="drawerList" class="sheet-scroll"></div>
+        <div class="drawer-footer">
+          <button id="endWorkoutBtn" class="danger-btn">结束训练并生成总结</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cue & Video Sheet -->
+    <div id="cueBackdrop" class="overlay-backdrop" role="dialog" aria-modal="true" aria-label="发力点与视频">
+      <div class="drawer-sheet">
+        <div class="sheet-header">
+          <h3 id="cueTitle">发力点提示</h3>
+          <button id="cueCloseBtn" class="icon-btn" aria-label="关闭">✕</button>
+        </div>
+        <div class="sheet-scroll">
+          <div id="cueMuscles" class="chip-wrap" style="margin-bottom: 10px;"></div>
+          <div id="cueBody" class="cue-box"></div>
+          <div id="cueEquip" class="cue-equip"></div>
+          <a id="cueXhsLink" class="yt-link-btn" target="_blank" rel="noopener noreferrer">📕 在小红书搜索动作教学视频</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fullscreen Breathing Guide Modal -->
+    <div id="breathModal" class="breath-modal" role="dialog" aria-modal="true" aria-label="全屏呼吸引导">
+      <div class="breath-top">
+        <h3 id="breathTitle">90/90 垫凳助眠长呼气</h3>
+        <button id="breathCloseBtn" class="breath-close">收起</button>
+      </div>
+      <div class="breath-stage">
+        <div id="breathHalo" class="breath-halo"></div>
+        <div id="breathCircle" class="breath-circle">
+          <div id="breathPhaseText" class="breath-phase-text">吸气</div>
+          <div id="breathSec" class="breath-sec">4s</div>
+        </div>
+      </div>
+      <p id="breathNote" class="breath-note">吸气撑开下肋两侧与后背，呼气沉肋骨、肚脐轻往脊柱贴。</p>
+      <div class="breath-controls">
+        <button class="breath-pattern-btn" data-pattern="4-0-7">4-0-7 放松</button>
+        <button class="breath-pattern-btn" data-pattern="4-2-6">4-2-6 凹侧</button>
+        <button class="breath-pattern-btn active" data-pattern="4-2-8">4-2-8 助眠</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
